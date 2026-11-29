@@ -2,11 +2,19 @@
    Versioned data (?v=N) never changes under the same address: cache first.
    Photos and fine borders live in their own cache that updates never clear. Online map tiles are left alone. */
 /* the About page shows this number as 0.N: raise APPV in fernweh.html together with it */
-const CACHE = 'fernweh-v36';
+const CACHE = 'fernweh-v37';
 const MEDIA = 'fernweh-media';
 const SHELL = ['fernweh.html', 'data/core.js?v=3', 'data/rest.js?v=3', 'data/photos.js?v=8', 'manifest.webmanifest', 'icons/icon-192.png', 'fonts/fraunces-600.woff2?v=1'];
 /* photos come from the photo site (same origin on GitHub Pages: /fernweh-photos/png/...) */
 const isMedia = url => url.pathname.includes('/png/') || url.pathname.includes('/data/geo/');
+/* photos viewed offline are kept up to about 100MB (some 700 pictures); past that the ones stored first go.
+   Fine borders are small and stay. Photos of one's own are not here: they live in IndexedDB */
+const MEDIA_MAX = 700;
+let mediaPuts = 0;
+const trimMedia = async () => {
+  const c = await caches.open(MEDIA), pics = (await c.keys()).filter(r => new URL(r.url).pathname.includes('/png/'));
+  for (let i = 0; i < pics.length - MEDIA_MAX; i++) await c.delete(pics[i]);
+};
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -39,7 +47,10 @@ self.addEventListener('fetch', e => {
     return res;
   };
   if (isMedia(url)) {
-    e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(store(MEDIA))));
+    e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(store(MEDIA)).then(res => {
+      if (res.ok && ++mediaPuts % 20 === 0) { try { e.waitUntil(trimMedia()); } catch (_) { trimMedia(); } }
+      return res;
+    })));
     return;
   }
   if (url.searchParams.has('v')) {
