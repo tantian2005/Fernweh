@@ -750,12 +750,12 @@ button.rsta:hover{background:none;text-decoration:underline}
 .tsd .sd{text-decoration:underline dotted;text-underline-offset:3px}
 
 /* the loading screen only shows when opening is slow (the first visit, a slow network). The script below decides:
-   not ready after 0.5s, it fades in; once in, it stays at least 0.6s and fades out, so it never flashes */
+   not ready after 1s, it fades in; once in, it stays at least 0.6s and fades out, so it never flashes */
 #boot{opacity:0}
 #boot.on{opacity:1}
 #boot.on.off{opacity:0}
 </style></head><body>
-<div id="boot"><b>Fern<i>weh</i></b><span></span><small id="bootm"></small></div><script>(function(){var l='';try{l=localStorage.getItem('fernweh.lang')||((JSON.parse(localStorage.getItem('fernweh.v1'))||{}).set||{}).lang||''}catch(e){}if(!l)l=/^zh/.test(navigator.language||'')?'zh':'en';document.getElementById('bootm').textContent=l==='zh'?'正在载入城市数据…':'Loading city data…';var b=document.getElementById('boot'),t0=0,tm=setTimeout(function(){t0=Date.now();b.classList.add('on')},500);addEventListener('load',function(){clearTimeout(tm);if(!t0){b.remove();return}setTimeout(function(){b.classList.add('off');setTimeout(function(){b.remove()},320)},Math.max(0,t0+600-Date.now()))})})()</script>
+<div id="boot"><b>Fern<i>weh</i></b><span></span><small id="bootm"></small></div><script>(function(){var l='';try{l=localStorage.getItem('fernweh.lang')||((JSON.parse(localStorage.getItem('fernweh.v1'))||{}).set||{}).lang||''}catch(e){}if(!l)l=/^zh/.test(navigator.language||'')?'zh':'en';document.getElementById('bootm').textContent=l==='zh'?'正在载入城市数据…':'Loading city data…';var b=document.getElementById('boot'),t0=0,tm=setTimeout(function(){t0=Date.now();b.classList.add('on')},1000);addEventListener('load',function(){clearTimeout(tm);if(!t0){b.remove();return}setTimeout(function(){b.classList.add('off');setTimeout(function(){b.remove()},320)},Math.max(0,t0+600-Date.now()))})})()</script>
 <canvas id="map"></canvas><div id="tint" class="tint" aria-hidden="true"></div><div id="tintb" class="tint" aria-hidden="true"></div>
 <div id="brand" class="glass" role="button" tabindex="0" aria-label="Fernweh">Fern<i>weh</i></div>
 <div id="zoom"><div class="zg glass"><button id="zi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div><div class="zg glass"><button id="th"></button><button id="ly"><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></button></div></div>
