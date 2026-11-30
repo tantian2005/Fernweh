@@ -2,7 +2,7 @@
    Versioned data (?v=N) never changes under the same address: cache first.
    Photos and fine borders live in their own cache that updates never clear. Online map tiles are left alone. */
 /* the About page shows this number as 0.N: raise APPV in fernweh.html together with it */
-const CACHE = 'fernweh-v37';
+const CACHE = 'fernweh-v38';
 const MEDIA = 'fernweh-media';
 const SHELL = ['fernweh.html', 'data/core.js?v=3', 'data/rest.js?v=3', 'data/photos.js?v=8', 'manifest.webmanifest', 'icons/icon-192.png', 'fonts/fraunces-600.woff2?v=1'];
 /* photos come from the photo site (same origin on GitHub Pages: /fernweh-photos/png/...) */
@@ -17,7 +17,8 @@ const trimMedia = async () => {
 };
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  /* cache: 'reload' so a new release never stores a page the browser kept from before */
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 /* keep photos already viewed: move them out of older page caches before those are dropped */
@@ -57,8 +58,17 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(store(CACHE))));
     return;
   }
-  /* the page itself is checked with the server every time, so a new version shows on the next open and not ten minutes later */
-  const net = (e.request.mode === 'navigate' ? fetch(url.href, { cache: 'no-cache' }) : fetch(e.request)).then(store(CACHE));
+  /* the page opens from the cache at once, with no wait for the network; a fresh copy is fetched alongside for next time.
+     A new release comes with a new worker, whose install takes the new page; the page then offers Reload */
+  if (e.request.mode === 'navigate') {
+    const fresh = fetch(url.href, { cache: 'no-cache' }).then(store(CACHE));
+    e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || caches.match('fernweh.html')).then(hit => {
+      if (hit) { e.waitUntil(fresh.catch(() => {})); return hit; }
+      return fresh.catch(() => Response.error());
+    }));
+    return;
+  }
+  const net = fetch(e.request).then(store(CACHE));
   const fallback = () => caches.match(e.request)
     .then(hit => hit || (e.request.mode === 'navigate' ? caches.match('fernweh.html') : undefined));
   e.respondWith(new Promise(resolve => {

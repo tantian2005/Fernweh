@@ -815,7 +815,7 @@ const theme=()=>S.set.theme==='auto'?(mq.matches?'light':'dark'):S.set.theme;
 const SUN='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',MOON='<svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';
 function applyTheme(){accCalc();const th=theme(),r=document.documentElement;if(ACW[0]==='2')r.style.setProperty('--blue',th==='light'?'rgb(170,104,0)':'rgb(255,190,92)');else r.style.removeProperty('--blue');r.dataset.theme=th;r.style.colorScheme=th;const b=$('#th');b.innerHTML=th==='light'?MOON:SUN;b.title=th==='light'?tr('切换到深色','Switch to dark'):tr('切换到浅色','Switch to light')}
 let L=S.set.lang;if(!L){try{L=localStorage.getItem('fernweh.lang')}catch(e){}}L=L||((navigator.language||'').startsWith('zh')?'zh':'en');
-const APPV='1.2.0',APPD='2026-11-29';
+const APPV='1.2.1',APPD='2026-11-30';
 const tr=(a,b)=>L==='zh'?a:b;const DS='<i class="dsep"></i>',zpT=id=>(ZP[id]||'').replace(/ · /g,''),XI='<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',BI='<svg class="ic" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>',NI='<svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>';
 applyTheme();
 let DEMO=null,kept=false;const save=()=>{clearTimeout(saveT);saveT=0;if(DEMO)return;stubSave();if(!kept&&Object.keys(S.v).length){kept=true;try{const q=navigator.storage&&navigator.storage.persist&&navigator.storage.persist();if(q&&q.catch)q.catch(()=>{})}catch(_){}}const v={};let hold=0;for(const i in S.v){const o=S.v[i];if(o.img&&PH.have[i]===o.img){const{img,...r}=o;v[i]=r}else{v[i]=o;if(o.img)hold++}}
@@ -1066,12 +1066,20 @@ function addCustom(o){S.cu=S.cu||[];const r={id:Math.max(9e8,...S.cu.map(q=>+q.i
 /* keep a copy of every saved place that is outside the core list, so the next start can draw it at once */
 function stubSave(){try{if(!FULL||DEMO)return;const o={},put=i=>{i=+i;const c=byId.get(i);if(c&&i<9e8&&!CORE.has(i))o[i]=[c.slice(0,c[6]<0?6:7).join('|'),ZP[i]?[ZH[i],ZP[i]]:ZH[i]||0]};
  Object.keys(S.v).forEach(put);Object.keys(S.w).forEach(put);(S.bp||[]).forEach(q=>put(q.id));if(S.set.home!=null)put(S.set.home);((S.pc||{}).log||[]).forEach(e=>put(e.id));localStorage.setItem('fernweh.stub',JSON.stringify(o))}catch(_){}}
-function restIn(){if(FULL||!window.FW_REST)return;const[rows,zj,adm]=FW_REST;window.FW_REST=null;rowsIn(rows);C.sort(byPop);gFill();zhIn(zj);ADMIN=adm;admInit();NM=null;NMX=null;FULL=true;stubSave();FULLW.splice(0).forEach(f=>f());
+/* the full list goes in by batches between frames, so the page keeps answering while it does; FULL only when all is in */
+const restGap=()=>new Promise(r=>window.requestIdleCallback?requestIdleCallback(()=>r(),{timeout:250}):setTimeout(r,0));
+let RESTI=false;async function restIn(){if(FULL||RESTI||!window.FW_REST)return;RESTI=true;const[rows,zj,adm]=FW_REST;window.FW_REST=null;const ls=rows.split('\n');
+ for(let i=0;i<ls.length;i+=5000){const e=Math.min(ls.length,i+5000);for(let j=i;j<e;j++){const c=rowOf(ls[j]);if(!byId.has(c[0])){C.push(c);byId.set(c[0],c)}}await restGap()}
+ C.sort(byPop);gFill();await restGap();zhIn(zj);await restGap();ADMIN=adm;admInit();NM=null;NMX=null;FULL=true;RESTI=false;stubSave();FULLW.splice(0).forEach(f=>f());await restGap();
  refresh();rb();req();const f=document.activeElement;if(!PC&&!SC&&!(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)))keep(render)}
-function restLoad(){if(FULL||RESTL)return;RESTL=1;const t=document.createElement('script');t.charset='utf-8';t.src='data/rest.js?v=3';t.onload=()=>{RESTL=0;restIn()};t.onerror=()=>{RESTL=0;t.remove()};document.head.appendChild(t)}
+/* the file is read in a worker where the browser allows it, so its parsing does not hold up the page; otherwise by a script tag as before */
+function restTag(){const t=document.createElement('script');t.charset='utf-8';t.src='data/rest.js?v=3';t.onload=()=>{RESTL=0;restIn()};t.onerror=()=>{RESTL=0;t.remove()};document.head.appendChild(t)}
+function restLoad(){if(FULL||RESTL||RESTI)return;RESTL=1;let w=null;try{if(/^http/.test(location.protocol)&&window.Worker&&window.Blob){const u=new URL('data/rest.js?v=3',location.href).href;w=new Worker(URL.createObjectURL(new Blob([`self.window=self;try{importScripts(${JSON.stringify(u)});postMessage(self.FW_REST)}catch(e){postMessage(null)}`],{type:'text/javascript'})))}}catch(_){w=null}
+ if(!w){restTag();return}w.onmessage=e=>{w.terminate();if(Array.isArray(e.data)){window.FW_REST=e.data;RESTL=0;restIn()}else restTag()};w.onerror=()=>{w.terminate();restTag()}}
 /* for work that needs every city: importing a list, matching photos */
 const whenFull=f=>{if(FULL)return f();FULLW.push(f);restLoad();toast(tr('正在加载完整城市库','Loading the full city list'))};
-if(!FULL){if(document.readyState==='complete')setTimeout(restLoad,200);else addEventListener('load',()=>setTimeout(restLoad,200));addEventListener('online',restLoad)}
+const restSoon=()=>window.requestIdleCallback?requestIdleCallback(restLoad,{timeout:1500}):setTimeout(restLoad,300);
+if(!FULL){if(document.readyState==='complete')restSoon();else addEventListener('load',restSoon);addEventListener('online',restLoad)}
 const sx=c=>(mx(c[4])-V.cx)*V.s+W/2,sy=c=>(my(c[3])-V.cy)*V.s+H/2;
 /* the shorter way round between two longitudes, in screen pixels */
 const shortDX=(a,b)=>{let d=mx(b[4])-mx(a[4]);d-=Math.round(d);return d*V.s};
