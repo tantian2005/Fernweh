@@ -22,14 +22,19 @@ for n in sorted(names):
 print('\nNAMES USED ONCE (defined, never referenced):',len(unused)); print(' '.join(unused))
 
 # 2. click actions: data-a values in markup vs case labels
-acts=set(re.findall(r'data-a="([a-z0-9]+)"',js+html))
+# data-a="x" in markup, also when the attribute name is chosen at run time (${ob?'data-ob':'data-a'}="x")
+acts=set(re.findall(r'data-a="([a-z0-9]+)"',js+html))|set(re.findall(r"'data-a'\}=\"([a-z0-9]+)\"",js))
 i=js.index("el.onclick="); blk=js[i:js.index("el.onchange=",i)]
-cases=set(re.findall(r"case'(\w+)'",blk))
+# handled by a case label, or by an if(a==='x') ahead of the switch
+cases=set(re.findall(r"case'(\w+)'",blk))|set(re.findall(r"\ba==='(\w+)'",blk))
+# a second handler wraps el.onclick ({const oc=el.onclick;el.onclick=...}) and takes some actions first
+j=js.find("{const oc=el.onclick;el.onclick=")
+if j>=0: cases|=set(re.findall(r"\ba==='(\w+)'",js[j:js.index("oc(e)",j)]))
 print('\nACTIONS with no case:',sorted(acts-cases)); print('CASES with no markup:',sorted(cases-acts))
 
 # 3. CSS: class and id selectors that never appear in js/html
 used=js+html
-cls=set(re.findall(r'\.([a-zA-Z][\w-]*)',re.sub(r'url\([^)]*\)|\d\.\d|[\d.]+(px|s|em|%)','',css)))
+cls=set(re.findall(r'\.([a-zA-Z][\w-]*)',re.sub(r'url\([^)]*\)|\d*\.?\d+(px|s|em|%)\b|\d\.\d','',css)))
 ids=set(re.findall(r'#([a-zA-Z][\w-]*)',re.sub(r'#[0-9a-fA-F]{3,8}\b','',css)))
 dead=[c for c in sorted(cls) if not re.search(r'(?<![\w-])'+re.escape(c)+r'(?![\w-])',used)]
 deadi=[c for c in sorted(ids) if not re.search(r'(?<![\w-])'+re.escape(c)+r'(?![\w-])',used)]
