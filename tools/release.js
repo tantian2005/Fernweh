@@ -12,6 +12,8 @@
      in fernweh.html and sw.js. The last release is remembered in tools/versions.json (a hash and a number for each file).
    - APPV and APPD in fernweh.html (shown on the About page) become the new version and today's date.
    - CACHE in sw.js gets the next number, which makes installed copies take the new page.
+   - CHG in fernweh.html (the changelog on the About page) must have an entry with an empty version at the top: it gets the
+     new version and date, and CHANGELOG.md is written from CHG. The script stops if there is no such entry.
 
    Order when photos changed: push the photo repository first, wait for its site, then push this one. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -42,9 +44,17 @@ const [maj, min = 0, pat = 0] = av[1].split('.').map(Number),
   next = want || (level === 'major' ? `${maj + 1}.0.0` : level === 'minor' ? `${maj}.${min + 1}.0` : `${maj}.${min}.${pat + 1}`);
 const d = new Date(), today = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 html = html.replace(av[0], `const APPV='${next}',APPD='${today}'`);
+const cm = /const CHG=(\[.*\]);\n/.exec(html);
+if (!cm) throw new Error('CHG not found in fernweh.html');
+const CHG = JSON.parse(cm[1]);
+if (!CHG.length || CHG[0][0]) { console.error('Add what changed first: a line ["","","中文","English"] at the top of CHG in fernweh.html'); process.exit(1) }
+CHG[0][0] = next; CHG[0][1] = today;
+html = html.replace(cm[0], 'const CHG=' + JSON.stringify(CHG) + ';\n');
+const md = '# 更新日志\n\n由 `tools/release.js` 从 `fernweh.html` 里的 `CHG` 生成，不要手改。\n\n' + CHG.map(x => `- **${x[0]}**（${x[1]}）${x[2]}\n  ${x[3]}`).join('\n') + '\n';
+log.push(`changelog: ${next} ${CHG[0][2]}`);
 sw = sw.replace(cv[0], `const CACHE = 'fernweh-v${+cv[1] + 1}'`);
 log.push(`version ${av[1]} -> ${next} (${today})`, `cache fernweh-v${cv[1]} -> fernweh-v${+cv[1] + 1}`);
 
 console.log(log.join('\n'));
 if (check) console.log('(check only: nothing written)');
-else { fs.writeFileSync(F('fernweh.html'), html); fs.writeFileSync(F('sw.js'), sw); fs.writeFileSync(vfile, JSON.stringify(V, null, 1) + '\n') }
+else { fs.writeFileSync(F('CHANGELOG.md'), md); fs.writeFileSync(F('fernweh.html'), html); fs.writeFileSync(F('sw.js'), sw); fs.writeFileSync(vfile, JSON.stringify(V, null, 1) + '\n') }

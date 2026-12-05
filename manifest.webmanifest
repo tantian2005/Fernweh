@@ -15,6 +15,11 @@
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
   ],
+  "screenshots": [
+    {"src": "screenshots/narrow.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "足迹地图和历史足迹"},
+    {"src": "screenshots/wide.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Footprints on the map"}
+  ],
+  "share_target": {"action": "fernweh.html?go=share", "method": "POST", "enctype": "multipart/form-data", "params": {"files": [{"name": "f", "accept": ["image/*", ".gpx", ".kml", ".json", ".csv", "application/gpx+xml", "application/vnd.google-earth.kml+xml", "application/json", "text/csv"]}]}},
   "shortcuts": [
     {"name": "添加城市 Add a city", "short_name": "添加城市", "url": "fernweh.html?go=add", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
     {"name": "足迹回放 Replay", "short_name": "足迹回放", "url": "fernweh.html?go=replay", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}

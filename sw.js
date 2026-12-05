@@ -2,8 +2,9 @@
    Versioned data (?v=N) never changes under the same address: cache first.
    Photos and fine borders live in their own cache that updates never clear. Online map tiles are left alone. */
 /* the About page shows this number as 0.N: raise APPV in fernweh.html together with it */
-const CACHE = 'fernweh-v42';
+const CACHE = 'fernweh-v43';
 const MEDIA = 'fernweh-media';
+const SHARE = 'fernweh-share';
 const SHELL = ['fernweh.html', 'data/core.js?v=3', 'data/rest.js?v=3', 'data/photos.js?v=8', 'manifest.webmanifest', 'icons/icon-192.png', 'fonts/fraunces-600.woff2?v=1'];
 /* photos come from the photo site (same origin on GitHub Pages: /fernweh-photos/png/...) */
 const isMedia = url => url.pathname.includes('/png/') || url.pathname.includes('/data/geo/');
@@ -26,7 +27,7 @@ self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const media = await caches.open(MEDIA);
     for (const k of await caches.keys()) {
-      if (k === CACHE || k === MEDIA) continue;
+      if (k === CACHE || k === MEDIA || k === SHARE) continue;
       const old = await caches.open(k);
       for (const req of await old.keys()) {
         if (isMedia(new URL(req.url)) && !(await media.match(req))) {
@@ -42,6 +43,18 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
+  /* Android share sheet (share_target in the manifest): keep the files for the page, then open it */
+  if (e.request.method === 'POST' && url.origin === location.origin && url.searchParams.get('go') === 'share') {
+    e.respondWith((async () => {
+      try {
+        const fd = await e.request.formData(), c = await caches.open(SHARE);
+        let i = 0;
+        for (const f of fd.getAll('f')) if (f && typeof f !== 'string') await c.put(new Request(new URL('share/' + Date.now() + '-' + i++, location.href).href), new Response(f, { headers: { 'content-type': f.type || 'application/octet-stream', 'x-name': encodeURIComponent(f.name || 'file') } }));
+      } catch (_) {}
+      return Response.redirect(new URL('fernweh.html?go=share', location.href).href, 303);
+    })());
+    return;
+  }
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   const store = name => res => {
     if (res.ok) { const copy = res.clone(); caches.open(name).then(c => c.put(e.request, copy)); }

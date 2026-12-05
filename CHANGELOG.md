@@ -1,0 +1,18 @@
+# 更新日志
+
+由 `tools/release.js` 从 `fernweh.html` 里的 `CHG` 生成，不要手改。
+
+- **1.4.0**（2026-12-05）可以把文件拖进窗口导入，去过的地方可以按年份深浅显示，可以从 GPX 和 KML 轨迹添加足迹，安卓上可以从相册分享照片给 Fernweh，想去清单可以按路线排列；计划和到访分开保存，备份不再漏掉计划
+  Drop files on the window to import, shade visited places by year, add places from GPX and KML tracks, share photos to Fernweh on Android, and order the wishlist as a route; plans are kept apart from visits and backups keep them
+- **1.3.0**（2026-12-04）足迹回放按行程分段，从照片添加时的规则可以调整
+  Replay goes trip by trip, and the rules for adding from photos can be changed
+- **1.2.4**（2026-11-30）打开时只在超过 1 秒才显示加载画面
+  The loading screen shows only when opening takes more than a second
+- **1.2.1**（2026-11-30）打开更快，完整城市库改在后台加载
+  Opens faster, with the full city list loading in the background
+- **1.2.0**（2026-11-29）可以用当前位置设基地，电脑上可以自动备份，可以修改停留天数
+  Set a base from your location, back up automatically on a computer, and change how long you stayed
+- **1.1.1**（2026-11-24）图标居中，每种强调色在各种底图上都看得清
+  The icon is centred, and every accent colour reads well on every map
+- **1.1.0**（2026-11-23）颜色更克制，换了新图标
+  Quieter colours and a new icon
