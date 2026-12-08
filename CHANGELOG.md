@@ -2,6 +2,8 @@
 
 由 `tools/release.js` 从 `fernweh.html` 里的 `CHG` 生成，不要手改。
 
+- **1.5.3**（2026-12-08）玻璃只透出地图的明暗、不再被地图染色；面板拉满时在列表顶部往下拉，第一下回弹，第二下落到半开
+  Glass shows the map's light but no longer takes its colour; at full height a pull at the top of the list bounces first, then lowers the panel to half
 - **1.5.2**（2026-12-08）面板从半开拉到全开时逐渐变实；拉满后列表顶部保留回弹，面板不会被带下来；iPhone 上黄色地图后面的面板也能自动加深
   The panel grows denser as it is pulled from half to full; at full height the list keeps its bounce and never pulls the panel down; the deeper panel over yellow map areas now works on iPhone
 - **1.5.1**（2026-12-08）按钮和开关的边缘更清楚；面板拉满后底色干净不透色，列表只滚动不会把面板带下来；面板后面是偏黄的地图时自动加深
