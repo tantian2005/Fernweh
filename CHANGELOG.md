@@ -2,6 +2,8 @@
 
 由 `tools/release.js` 从 `fernweh.html` 里的 `CHG` 生成，不要手改。
 
+- **1.5.4**（2026-12-08）界面回到 1.4.0 的样子：撤回 1.5.0 到 1.5.3 的液态玻璃和面板手势改动
+  Back to the 1.4.0 look: the liquid glass and panel gesture changes of 1.5.0 to 1.5.3 are withdrawn
 - **1.5.3**（2026-12-08）玻璃只透出地图的明暗、不再被地图染色；面板拉满时在列表顶部往下拉，第一下回弹，第二下落到半开
   Glass shows the map's light but no longer takes its colour; at full height a pull at the top of the list bounces first, then lowers the panel to half
 - **1.5.2**（2026-12-08）面板从半开拉到全开时逐渐变实；拉满后列表顶部保留回弹，面板不会被带下来；iPhone 上黄色地图后面的面板也能自动加深

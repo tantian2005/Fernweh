@@ -758,108 +758,6 @@ button.rsta:hover{background:none;text-decoration:underline}
 #boot{opacity:0}
 #boot.on{opacity:1}
 #boot.on.off{opacity:0}
-
-/* ==== Liquid Glass, second pass (liquid-glass-web-skill) ==== */
-/* the floating controls light up where the pointer or finger is, a highlight inside the glass under the icons */
-:root{--lg-glow:rgba(255,255,255,.2)}
-[data-theme=light]{--lg-glow:rgba(255,255,255,.85)}
-#brand,.zg,#yin,#ysel,body>#tabs{isolation:isolate}
-#brand::after,.zg::after,#yin::after,#ysel::after,body>#tabs::after{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(circle 70px at var(--mx,50%) var(--my,50%),var(--lg-glow),transparent 72%);opacity:0;transition:opacity .4s var(--lg-ease)}
-@media(hover:hover) and (pointer:fine){#brand:hover::after,.zg:hover::after,#yin:hover::after,#ysel:hover::after{opacity:.7}}
-#brand:active::after,.zg:active::after,#yin:active::after,#ysel:active::after,body>#tabs:active::after{opacity:1;transition-duration:.12s}
-/* a pressed cluster swells a little and settles back with a spring */
-.zg,#yin,#ysel{transition:scale .35s var(--lg-spring),background .18s}
-.zg:active,#yin:active,#ysel:active{scale:1.04}
-#brand{transition:transform .28s var(--lg-spring),scale .35s var(--lg-spring)}
-#brand:active{transform:none;scale:1.05}
-/* the layers panel grows out of its button */
-#lyp{transform-origin:0 100%}
-#lyp.show{animation:lgpop .42s var(--lg-spring)}
-@keyframes lgpop{from{opacity:0;scale:.86}}
-/* a message rises in with a spring */
-#toast{transition:opacity .25s var(--lg-ease),transform .5s var(--lg-spring),scale .5s var(--lg-spring)}
-#toast:not(.show){scale:.92}
-/* postcard and share card settle into place */
-#pc .pcw,#sc .scw{transition:scale .45s var(--lg-spring),translate .45s var(--lg-spring)}
-#pc:not(.on) .pcw,#sc:not(.on) .scw{scale:.96;translate:0 12px}
-/* Chromium bends the map at the rim of each control (an SVG lens in backdrop-filter); every other browser keeps the frosted glass */
-html.lns .glass.lgr{-webkit-backdrop-filter:var(--lens) blur(12px) saturate(1.8);backdrop-filter:var(--lens) blur(12px) saturate(1.8)}
-html.lns.mxd .glass.lgr{-webkit-backdrop-filter:var(--lens) blur(12px) saturate(1.8);backdrop-filter:var(--lens) blur(12px) saturate(1.8)}
-html.lns body>#tabs.lgr{-webkit-backdrop-filter:var(--lens) blur(12px) saturate(1.6) brightness(var(--lg-tbr,1));backdrop-filter:var(--lens) blur(12px) saturate(1.6) brightness(var(--lg-tbr,1))}
-/* Windows high contrast: plain surfaces with a real outline */
-@media(forced-colors:active){.glass,body>#tabs,#lyp,#ymenu{background:Canvas;color:CanvasText;border:1px solid CanvasText;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.glass::before,.glass::after,body>#tabs::after{display:none}}
-
-/* ==== SKILL GLASS START: the liquid-glass-web-skill material and motion as the skill gives them. Delete from here to SKILL GLASS END to go back to the glass tuned before 2026-12-08 ==== */
-html:not(.lite){--sg-blur:12px;--sg-blur-sheet:20px;--sg-fill:rgba(255,255,255,.1);--sg-rim:rgba(255,255,255,.25);--sg-hi:rgba(255,255,255,.4);--sg-sh:rgba(0,0,0,.15);
- --lg-c:var(--sg-fill);--lg-p:var(--sg-fill);--lg-s:var(--sg-fill);--lg-m:var(--sg-fill);--lg-tab:var(--sg-fill);--lg-tbr:1;--lg-tsh:var(--sg-sh);
- --lg-f:rgba(255,255,255,.1);--lg-card:rgba(255,255,255,.12);--lg-th:rgba(255,255,255,.25);--lg-r:var(--sg-rim);--lg-sp:var(--sg-hi);--lg-sp2:rgba(255,255,255,.18);--lg-rim:rgba(255,255,255,.08);--lg-sh:var(--sg-sh);--lg-sn:transparent;
- --lg-spring:cubic-bezier(.34,1.56,.64,1);--lg-ease:cubic-bezier(.32,.72,0,1)}
-html:not(.lite)[data-theme=light]{--lg-c:var(--sg-fill);--lg-p:var(--sg-fill);--lg-s:var(--sg-fill);--lg-m:var(--sg-fill);--lg-tab:var(--sg-fill);--lg-f:rgba(255,255,255,.1);--lg-card:rgba(255,255,255,.12);--lg-th:rgba(255,255,255,.25);--lg-r:var(--sg-rim);--lg-sp:var(--sg-hi);--lg-sp2:rgba(255,255,255,.18);--lg-rim:rgba(255,255,255,.08);--lg-sh:var(--sg-sh);--lg-sn:transparent}
-html:not(.lite).mxd,html:not(.lite).mxl[data-theme=light]{--lg-c:var(--sg-fill);--lg-p:var(--sg-fill);--lg-s:var(--sg-fill);--lg-m:var(--sg-fill)}
-/* the surface: blur and saturate, a 1px light rim, a specular top edge, a faint bottom rim, a soft lift */
-html:not(.lite) .glass,html:not(.lite).mxd .glass{-webkit-backdrop-filter:blur(calc(var(--sg-blur) + var(--gk,0px))) saturate(1.8);backdrop-filter:blur(calc(var(--sg-blur) + var(--gk,0px))) saturate(1.8);box-shadow:inset 0 0 0 1px var(--sg-rim),inset 0 1px 0 var(--sg-hi),inset 0 -1px 0 rgba(255,255,255,.08),0 8px 24px var(--sg-sh)}
-html:not(.lite) .glass::before{display:none}
-/* sheets and dialogs: the same material with a stronger blur */
-html:not(.lite) #panel,html:not(.lite) .pcw,html:not(.lite) #tour,html:not(.lite) #rp,html:not(.lite).mxd #panel{-webkit-backdrop-filter:blur(calc(var(--sg-blur-sheet) + var(--gk,0px))) saturate(1.8);backdrop-filter:blur(calc(var(--sg-blur-sheet) + var(--gk,0px))) saturate(1.8)}
-html:not(.lite) body>#tabs,html:not(.lite) #lyp,html:not(.lite) #ymenu{background:var(--sg-fill);-webkit-backdrop-filter:blur(calc(var(--sg-blur) + var(--gk,0px))) saturate(1.8);backdrop-filter:blur(calc(var(--sg-blur) + var(--gk,0px))) saturate(1.8);box-shadow:inset 0 0 0 1px var(--sg-rim),inset 0 1px 0 var(--sg-hi),inset 0 -1px 0 rgba(255,255,255,.08),0 8px 24px var(--sg-sh)}
-html:not(.lite) body>#tabs::before{display:none}
-html.lns:not(.lite) body>#tabs.lgr{-webkit-backdrop-filter:var(--lens) blur(var(--sg-blur)) saturate(1.8);backdrop-filter:var(--lens) blur(var(--sg-blur)) saturate(1.8)}
-/* dialogs keep the dim light so the glass has something to sample */
-html:not(.lite) #pc,html:not(.lite) #sc{background:rgba(0,0,0,.15)}
-/* text on glass: a faint shadow keeps it readable over a busy map */
-html:not(.lite) .glass,html:not(.lite) body>#tabs{text-shadow:0 1px 2px rgba(0,0,0,.25)}
-html:not(.lite)[data-theme=light] .glass,html:not(.lite)[data-theme=light] body>#tabs{text-shadow:0 1px 1px rgba(255,255,255,.5)}
-/* controls inside a glass surface: translucent fills, no second blur */
-html:not(.lite) button{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.18)}
-html:not(.lite) button.bk,html:not(.lite) .pcg button,html:not(.lite) .pcst button,html:not(.lite) #zoom button,html:not(.lite) #lyp button,html:not(.lite) #ymenu button,html:not(.lite) #yin button,html:not(.lite) .seg button,html:not(.lite) #tabs button,html:not(.lite) #tour .ti,html:not(.lite) .sw{box-shadow:none}
-/* interactive: scale and bounce on press */
-button,.tile,#brand{transition:background .18s,color .18s,box-shadow .35s ease,transform .35s var(--lg-spring),scale .35s var(--lg-spring)}
-button:active,.tile:active{transform:scale(.96)}
-/* accessibility the skill asks for */
-@media(prefers-reduced-transparency:reduce){html:not(.lite){--sg-fill:rgba(30,30,34,.92);--lg-card:#1f2637}html:not(.lite)[data-theme=light]{--sg-fill:rgba(255,255,255,.88);--lg-card:#f2f4f8}html:not(.lite) .glass,html:not(.lite) body>#tabs,html:not(.lite) #lyp,html:not(.lite) #ymenu{-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media(prefers-contrast:more){html:not(.lite){--sg-rim:currentColor;--sg-fill:rgba(14,20,36,.92)}html:not(.lite)[data-theme=light]{--sg-fill:rgba(255,255,255,.75)}}
-/* a sheet pulled all the way up turns nearly solid so the list reads clearly */
-html:not(.lite){--sg-full:rgba(22,26,34,.9)}
-html:not(.lite)[data-theme=light]{--sg-full:rgba(246,246,244,.94)}
-/* between half and full the backing grows denser with the sheet's height */
-html:not(.lite){--sg-base:var(--sg-fill)}html.mwarm:not(.lite){--sg-base:var(--sg-warm)}
-html:not(.lite) #panel,html.mwarm:not(.lite):not(.sf) #panel{background:var(--sg-base)}
-html:not(.lite) #panel::before{content:'';display:block;position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:var(--sg-full);opacity:var(--shf,0);transition:opacity .25s}
-.shd #panel::before{transition:none}
-html.sf:not(.lite) #panel{background:var(--sg-full);-webkit-backdrop-filter:blur(calc(var(--sg-blur-sheet) + var(--gk,0px))) saturate(1) grayscale(1);backdrop-filter:blur(calc(var(--sg-blur-sheet) + var(--gk,0px))) saturate(1) grayscale(1)}
-/* button rims after the reference Tian sent: a bright edge that is strongest at the top-left and bottom-right corners and fades along the sides, a hairline outside it, clear inside */
-html:not(.lite){--sg-rim-a:rgba(255,255,255,.6);--sg-rim-b:rgba(255,255,255,.1);--sg-rim-c:rgba(255,255,255,.4);--sg-line:rgba(0,0,0,.4);--sg-rim-w:1.25px}
-html:not(.lite)[data-theme=light]{--sg-rim-a:#fff;--sg-rim-b:rgba(255,255,255,.45);--sg-rim-c:rgba(255,255,255,.9);--sg-line:rgba(20,30,50,.3);--sg-rim-w:1.5px}
-:where(button){position:relative}
-html:not(.lite) .glass:not(#panel):not(.pcw)::before,html:not(.lite) body>#tabs::before,html:not(.lite) #tl::before,html:not(.lite) button:not(.bk):not(.tla):not(#zoom button):not(#lyp button):not(#ymenu button):not(#yin button):not(.seg button):not(#tabs button):not(.pcg button):not(.pcst button):not(#tour .ti):not(.sw)::before{content:'';display:block;position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;padding:var(--sg-rim-w);background:linear-gradient(135deg,var(--sg-rim-a),var(--sg-rim-b) 30%,rgba(255,255,255,.03) 50%,var(--sg-rim-b) 70%,var(--sg-rim-c));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-html:not(.lite) .glass:not(#panel):not(.pcw),html:not(.lite).mxd .glass:not(#panel):not(.pcw),html:not(.lite) body>#tabs,html:not(.lite) #lyp,html:not(.lite) #ymenu{box-shadow:0 0 0 .5px var(--sg-line),0 8px 24px var(--sg-sh)}
-html:not(.lite) button{box-shadow:0 0 0 .5px var(--sg-line)}
-html:not(.lite) #tl{box-shadow:0 2px 8px rgba(0,0,0,.12)}
-/* segmented controls, their sliding thumb and switches get the same clear edges as buttons */
-html:not(.lite) .seg{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16)}
-html:not(.lite)[data-theme=light] .seg{background:rgba(20,30,50,.06);box-shadow:inset 0 0 0 .5px rgba(20,30,50,.14)}
-html:not(.lite) .sl,html:not(.lite) #yl{background:rgba(255,255,255,.2);box-shadow:0 0 0 .5px var(--sg-line),0 2px 8px rgba(0,0,0,.18)}
-html:not(.lite)[data-theme=light] .sl,html:not(.lite)[data-theme=light] #yl,html:not(.lite)[data-theme=light] #tl{background:#fff;box-shadow:0 0 0 .5px var(--sg-line),0 2px 6px rgba(20,30,50,.12)}
-html:not(.lite) .sl::before,html:not(.lite) #yl::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:var(--sg-rim-w);background:linear-gradient(135deg,var(--sg-rim-a),var(--sg-rim-b) 30%,rgba(255,255,255,.03) 50%,var(--sg-rim-b) 70%,var(--sg-rim-c));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-html:not(.lite) .sw{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
-html:not(.lite)[data-theme=light] .sw{background:rgba(20,30,50,.14);box-shadow:inset 0 0 0 .5px rgba(20,30,50,.16)}
-html:not(.lite) .sw.on{background:linear-gradient(180deg,rgb(var(--acl)),rgb(var(--acr)));box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12)}
-html:not(.lite) .sw::after{box-shadow:0 0 0 .5px rgba(20,30,50,.18),0 2px 6px rgba(0,0,0,.25)}
-html:not(.lite) .acs button::before{display:none}
-html:not(.lite) .acs button.on{box-shadow:0 0 0 2.5px var(--sg-full),0 0 0 4.5px var(--c)}
-/* a warm map (sand, orange fills, a yellow base map) behind the half-open sheet: the glass gets a neutral, denser backing so it does not turn muddy. The script measures the map behind the sheet */
-html.mwarm:not(.lite):not(.sf) #panel{-webkit-backdrop-filter:blur(calc(var(--sg-blur-sheet) + var(--gk,0px))) saturate(1) grayscale(1);backdrop-filter:blur(calc(var(--sg-blur-sheet) + var(--gk,0px))) saturate(1) grayscale(1)}
-html:not(.lite){--sg-warm:rgba(22,26,34,.62)}
-html:not(.lite)[data-theme=light]{--sg-warm:rgba(246,246,244,.7)}
-html.mwarm:not(.lite) body>#tabs{-webkit-backdrop-filter:blur(var(--sg-blur)) saturate(1) grayscale(1);backdrop-filter:blur(var(--sg-blur)) saturate(1) grayscale(1)}
-/* the glass takes the map's light but not its colour: the sampled backdrop is mostly greyed, so orange visited areas and warm base maps cannot stain the panel, the tab bar or the controls */
-html:not(.lite){--sg-gray:.85}
-html:not(.lite) .glass:not(#panel):not(.pcw):not(#tour):not(#rp),html:not(.lite).mxd .glass:not(#panel):not(.pcw):not(#tour):not(#rp),html:not(.lite) body>#tabs,html:not(.lite) #lyp,html:not(.lite) #ymenu{-webkit-backdrop-filter:blur(calc(var(--sg-blur) + var(--gk,0px))) saturate(1) grayscale(var(--sg-gray));backdrop-filter:blur(calc(var(--sg-blur) + var(--gk,0px))) saturate(1) grayscale(var(--sg-gray))}
-html.lns:not(.lite) .glass.lgr:not(#panel),html.lns:not(.lite) body>#tabs.lgr{-webkit-backdrop-filter:var(--lens) blur(var(--sg-blur)) saturate(1) grayscale(var(--sg-gray));backdrop-filter:var(--lens) blur(var(--sg-blur)) saturate(1) grayscale(var(--sg-gray))}
-html:not(.lite) #panel,html:not(.lite).mxd #panel,html:not(.lite) .pcw,html:not(.lite) #tour,html:not(.lite) #rp{-webkit-backdrop-filter:blur(calc(var(--sg-blur-sheet) + var(--gk,0px))) saturate(1) grayscale(var(--sg-gray));backdrop-filter:blur(calc(var(--sg-blur-sheet) + var(--gk,0px))) saturate(1) grayscale(var(--sg-gray))}
-html.mwarm:not(.lite),html.sf:not(.lite){--sg-gray:1}
-/* ==== SKILL GLASS END ==== */
-@media(prefers-reduced-motion:reduce){#lyp.show{animation:none}.zg:active,#yin:active,#ysel:active,#brand:active{scale:none}}
 </style></head><body>
 <div id="boot"><b>Fern<i>weh</i></b><span></span><small id="bootm"></small></div><script>(function(){var l='';try{l=localStorage.getItem('fernweh.lang')||((JSON.parse(localStorage.getItem('fernweh.v1'))||{}).set||{}).lang||''}catch(e){}if(!l)l=/^zh/.test(navigator.language||'')?'zh':'en';document.getElementById('bootm').textContent=l==='zh'?'正在载入城市数据…':'Loading city data…';var b=document.getElementById('boot'),t0=0,tm=setTimeout(function(){t0=Date.now();b.classList.add('on')},1000);addEventListener('load',function(){clearTimeout(tm);if(!t0){b.remove();return}setTimeout(function(){b.classList.add('off');setTimeout(function(){b.remove()},320)},Math.max(0,t0+600-Date.now()))})})()</script>
 <canvas id="map"></canvas><div id="tint" class="tint" aria-hidden="true"></div><div id="tintb" class="tint" aria-hidden="true"></div>
@@ -930,9 +828,9 @@ const theme=()=>S.set.theme==='auto'?(mq.matches?'light':'dark'):S.set.theme;
 const SUN='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',MOON='<svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';
 function applyTheme(){accCalc();const th=theme(),r=document.documentElement;if(ACW[0]==='2')r.style.setProperty('--blue',th==='light'?'rgb(170,104,0)':'rgb(255,190,92)');else r.style.removeProperty('--blue');r.dataset.theme=th;r.style.colorScheme=th;const b=$('#th');b.innerHTML=th==='light'?MOON:SUN;b.title=th==='light'?tr('切换到深色','Switch to dark'):tr('切换到浅色','Switch to light')}
 let L=S.set.lang;if(!L){try{L=localStorage.getItem('fernweh.lang')}catch(e){}}L=L||((navigator.language||'').startsWith('zh')?'zh':'en');
-const APPV='1.5.3',APPD='2026-12-08';
+const APPV='1.5.4',APPD='2026-12-08';
 /* changelog: [version, date, Chinese, English], newest first. Add a line with an empty version for each change people can feel; tools/release.js fills in the version and date and writes CHANGELOG.md */
-const CHG=[["1.5.3","2026-12-08","玻璃只透出地图的明暗、不再被地图染色；面板拉满时在列表顶部往下拉，第一下回弹，第二下落到半开","Glass shows the map's light but no longer takes its colour; at full height a pull at the top of the list bounces first, then lowers the panel to half"],["1.5.2","2026-12-08","面板从半开拉到全开时逐渐变实；拉满后列表顶部保留回弹，面板不会被带下来；iPhone 上黄色地图后面的面板也能自动加深","The panel grows denser as it is pulled from half to full; at full height the list keeps its bounce and never pulls the panel down; the deeper panel over yellow map areas now works on iPhone"],["1.5.1","2026-12-08","按钮和开关的边缘更清楚；面板拉满后底色干净不透色，列表只滚动不会把面板带下来；面板后面是偏黄的地图时自动加深","Clearer edges on buttons and switches; a fully raised panel has a clean background and its list only scrolls; the panel deepens over yellow parts of the map"],["1.5.0","2026-12-08","控件、面板和弹窗换成新的液态玻璃：更通透，指针和手指经过时会发光，按下时有弹性，Chrome 和 Edge 上控件边缘会折射地图","Controls, the panel and dialogs use a new liquid glass: clearer, lit where the pointer or finger is, springy when pressed, and in Chrome and Edge the edges of controls bend the map"],["1.4.0","2026-12-05","可以把文件拖进窗口导入，去过的地方可以按年份深浅显示，可以从 GPX 和 KML 轨迹添加足迹，安卓上可以从相册分享照片给 Fernweh，想去清单可以按路线排列；计划和到访分开保存，备份不再漏掉计划","Drop files on the window to import, shade visited places by year, add places from GPX and KML tracks, share photos to Fernweh on Android, and order the wishlist as a route; plans are kept apart from visits and backups keep them"],["1.3.0","2026-12-04","足迹回放按行程分段，从照片添加时的规则可以调整","Replay goes trip by trip, and the rules for adding from photos can be changed"],["1.2.4","2026-11-30","打开时只在超过 1 秒才显示加载画面","The loading screen shows only when opening takes more than a second"],["1.2.1","2026-11-30","打开更快，完整城市库改在后台加载","Opens faster, with the full city list loading in the background"],["1.2.0","2026-11-29","可以用当前位置设基地，电脑上可以自动备份，可以修改停留天数","Set a base from your location, back up automatically on a computer, and change how long you stayed"],["1.1.1","2026-11-24","图标居中，每种强调色在各种底图上都看得清","The icon is centred, and every accent colour reads well on every map"],["1.1.0","2026-11-23","颜色更克制，换了新图标","Quieter colours and a new icon"]];
+const CHG=[["1.5.4","2026-12-08","界面回到 1.4.0 的样子：撤回 1.5.0 到 1.5.3 的液态玻璃和面板手势改动","Back to the 1.4.0 look: the liquid glass and panel gesture changes of 1.5.0 to 1.5.3 are withdrawn"],["1.5.3","2026-12-08","玻璃只透出地图的明暗、不再被地图染色；面板拉满时在列表顶部往下拉，第一下回弹，第二下落到半开","Glass shows the map's light but no longer takes its colour; at full height a pull at the top of the list bounces first, then lowers the panel to half"],["1.5.2","2026-12-08","面板从半开拉到全开时逐渐变实；拉满后列表顶部保留回弹，面板不会被带下来；iPhone 上黄色地图后面的面板也能自动加深","The panel grows denser as it is pulled from half to full; at full height the list keeps its bounce and never pulls the panel down; the deeper panel over yellow map areas now works on iPhone"],["1.5.1","2026-12-08","按钮和开关的边缘更清楚；面板拉满后底色干净不透色，列表只滚动不会把面板带下来；面板后面是偏黄的地图时自动加深","Clearer edges on buttons and switches; a fully raised panel has a clean background and its list only scrolls; the panel deepens over yellow parts of the map"],["1.5.0","2026-12-08","控件、面板和弹窗换成新的液态玻璃：更通透，指针和手指经过时会发光，按下时有弹性，Chrome 和 Edge 上控件边缘会折射地图","Controls, the panel and dialogs use a new liquid glass: clearer, lit where the pointer or finger is, springy when pressed, and in Chrome and Edge the edges of controls bend the map"],["1.4.0","2026-12-05","可以把文件拖进窗口导入，去过的地方可以按年份深浅显示，可以从 GPX 和 KML 轨迹添加足迹，安卓上可以从相册分享照片给 Fernweh，想去清单可以按路线排列；计划和到访分开保存，备份不再漏掉计划","Drop files on the window to import, shade visited places by year, add places from GPX and KML tracks, share photos to Fernweh on Android, and order the wishlist as a route; plans are kept apart from visits and backups keep them"],["1.3.0","2026-12-04","足迹回放按行程分段，从照片添加时的规则可以调整","Replay goes trip by trip, and the rules for adding from photos can be changed"],["1.2.4","2026-11-30","打开时只在超过 1 秒才显示加载画面","The loading screen shows only when opening takes more than a second"],["1.2.1","2026-11-30","打开更快，完整城市库改在后台加载","Opens faster, with the full city list loading in the background"],["1.2.0","2026-11-29","可以用当前位置设基地，电脑上可以自动备份，可以修改停留天数","Set a base from your location, back up automatically on a computer, and change how long you stayed"],["1.1.1","2026-11-24","图标居中，每种强调色在各种底图上都看得清","The icon is centred, and every accent colour reads well on every map"],["1.1.0","2026-11-23","颜色更克制，换了新图标","Quieter colours and a new icon"]];
 const tr=(a,b)=>L==='zh'?a:b;const DS='<i class="dsep"></i>',zpT=id=>(ZP[id]||'').replace(/ · /g,''),XI='<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',BI='<svg class="ic" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>',NI='<svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>';
 applyTheme();
 let DEMO=null,kept=false;const save=()=>{clearTimeout(saveT);saveT=0;if(DEMO)return;stubSave();if(!kept&&Object.keys(S.v).length){kept=true;try{const q=navigator.storage&&navigator.storage.persist&&navigator.storage.persist();if(q&&q.catch)q.catch(()=>{})}catch(_){}}const v={};let hold=0;for(const i in S.v){const o=S.v[i];if(o.img&&PH.have[i]===o.img){const{img,...r}=o;v[i]=r}else{v[i]=o;if(o.img)hold++}}
@@ -1265,10 +1163,7 @@ if(CF){const la=parseFloat(CF.lat),lo=parseFloat(CF.lon);if(Math.abs(la)<=90&&Ma
 const a=$('#attr'),txt=b.u&&tErr>6&&!tOK?tr('底图加载失败，请检查网络或换一个底图','Basemap failed to load. Check your connection or choose another'):(b.a||'');if(a.textContent!==txt)a.textContent=txt}
 /* WebKit can keep an old picture behind a backdrop-filter while the canvas under it changes. A blur radius that flips by a hundredth of a pixel makes it take a new one; only the frames in which the map is drawn pay for it */
 let GLS=null,glk=0,GWK;const glassTick=()=>{if(GWK===undefined){const u=navigator.userAgent;GWK=/iP(hone|ad|od)/.test(u)||(navigator.maxTouchPoints>1&&/Mac/.test(u))||(/AppleWebKit/.test(u)&&!/Chrome|Chromium|Edg|OPR|Firefox/.test(u))}if(!GWK||document.documentElement.classList.contains('lite'))return;GLS=GLS||document.querySelectorAll('.glass,body>#tabs,#ymenu');glk^=1;const v=glk?'.01px':'0px';for(const e of GLS)e.style.setProperty('--gk',v)};
-/* liquid glass: how warm the map behind the sheet is. A few samples from the map canvas, at most every 400ms and once more after it settles; a canvas that cannot be read leaves the glass as it is */
-let WMT=0,WMQ=0,WMC=null;function warmTick(){const n=performance.now();clearTimeout(WMQ);if(n-WMT<400){WMQ=setTimeout(warmTick,420);return}WMT=n;
- try{const q=panelEl.getBoundingClientRect(),cr=cv.getBoundingClientRect(),sc=cv.width/cr.width,l=Math.max(0,q.left-cr.left),t=Math.max(0,q.top-cr.top),r={left:l,top:t,width:Math.min(cr.width,q.right-cr.left)-l,height:Math.min(cr.height,q.bottom-cr.top)-t};if(r.width<8||r.height<8)return;const c=WMC||(WMC=document.createElement('canvas'));c.width=c.height=24;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(cv,r.left*sc,r.top*sc,r.width*sc,r.height*sc,0,0,24,24);const d=g.getImageData(0,0,24,24).data;let w=0;for(let i=0;i<d.length;i+=4){const R=d[i],G=d[i+1],B=d[i+2];w+=Math.max(0,Math.min(R,G)-B)/255}w/=576;rootEl.classList.toggle('mwarm',w>(rootEl.classList.contains('mwarm')?.025:.035))}catch(_){}}
-let raf=0,bt=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw();glassTick();warmTick()})};
+let raf=0,bt=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw();glassTick()})};
 const rbNeed=()=>{if(!Vb)return true;if(bs().v&&!RP)return false;const r=V.s/Vb.s;let d=Vb.cx-V.cx;d-=Math.round(d);return (W/2+M)*r-Math.abs(d*V.s)<W/2||(H/2+M)*r-Math.abs((Vb.cy-V.cy)*V.s)<H/2};
 const mvOn=()=>{vtMv=performance.now()};
 const vc=()=>{mvOn();if(rbNeed())rb();req();clearTimeout(bt);bt=setTimeout(()=>{rb();req();if(QF&&!Q.trim()&&T==='map'&&SEL==null&&$('#res'))res()},110)};
@@ -1955,24 +1850,24 @@ function zfit(){const z=$('#zoom'),ly=$('#lyp'),at=$('#attr');if(!mob()){[z,ly,a
  const top=VH()-panelGap()-shPx,room=top-16-brandBottom()-8,hide=room<$('#th').offsetHeight*2;
  [z,ly].forEach(e=>e.classList.toggle('ovh',hide));at.classList.toggle('ovh',top<brandBottom()+40);if(hide)ly.classList.remove('show');
  ly.style.maxHeight=Math.max(96,room)+'px'}
-function applySheet(px){shPx=px;rootEl.style.setProperty('--sh',px+'px');rootEl.style.setProperty('--pbo',mob()?Math.max(0,Math.min(1,(px-snaps().p-6)/120)).toFixed(3):'1');rootEl.classList.toggle('pk',mob()&&px<snaps().p+28);rootEl.classList.toggle('sf',mob()&&px>=snaps().f-8);{const s=snaps();rootEl.style.setProperty('--shf',mob()&&s.f>s.h?Math.max(0,Math.min(1,(px-s.h)/(s.f-s.h))).toFixed(3):'0')}zfit();if(typeof warmTick==='function')warmTick()}
-let LARM=false;function setSheet(k){if(k==='f'&&shs!=='f')LARM=false;shs=k;applySheet(snaps()[k])}
+function applySheet(px){shPx=px;rootEl.style.setProperty('--sh',px+'px');rootEl.style.setProperty('--pbo',mob()?Math.max(0,Math.min(1,(px-snaps().p-6)/120)).toFixed(3):'1');rootEl.classList.toggle('pk',mob()&&px<snaps().p+28);rootEl.classList.toggle('sf',mob()&&px>=snaps().f-8);zfit()}
+function setSheet(k){shs=k;applySheet(snaps()[k])}
 /* phones: the tab bar sits beside the sheet in the page, not inside it; wide screens: back inside, above the list */
 function dockTabs(){const t=$('#tabs'),m=mob();if(m&&t.parentNode!==document.body)document.body.appendChild(t);else if(!m&&t.parentNode!==panelEl)panelEl.insertBefore(t,el);if(m)rootEl.style.setProperty('--pgap',panelGap()+'px');GLS=null}
 function layoutSheet(){dockTabs();if(mob())setSheet(shs);else{rootEl.style.removeProperty('--sh');rootEl.style.removeProperty('--pbo');rootEl.classList.remove('pk');shs='h';zfit()}}
 const mapFocus=()=>{if(mob()){const h=shs==='h'?shPx:snaps().h;return[0,(brandBottom()+VH()-KB-h-8)/2]}return[Math.max(0,innerWidth-panelEl.getBoundingClientRect().left),H/2]};
 const sdStart=y=>{sd={y0:y,h0:shPx,ly:y,lt:performance.now(),v:0,on:false}};
 function sdMove(y){if(!sd)return;const d=sd.y0-y;if(!sd.on){if(Math.abs(d)<6)return;sd.on=true;rootEl.classList.add('shd')}const n=performance.now(),s=snaps();sd.v=(sd.ly-y)/Math.max(1,n-sd.lt);sd.ly=y;sd.lt=n;applySheet(Math.max(s.p,Math.min(s.f,sd.h0+d)))}
-let SDH=false;function sdEnd(){if(!sd)return false;const on=sd.on,v=sd.v,hf=SDH;sd=null;SDH=false;rootEl.classList.remove('shd');if(!on)return false;const s=snaps(),goal=shPx+v*170;setSheet((hf?['h','f']:['p','h','f']).sort((a,b)=>Math.abs(s[a]-goal)-Math.abs(s[b]-goal))[0]);return true}
+function sdEnd(){if(!sd)return false;const on=sd.on,v=sd.v;sd=null;rootEl.classList.remove('shd');if(!on)return false;const s=snaps(),goal=shPx+v*170;setSheet(['p','h','f'].sort((a,b)=>Math.abs(s[a]-goal)-Math.abs(s[b]-goal))[0]);return true}
 /* grip + tabs are drag handles; a tap on the grip toggles, a tap on a tab stays a tab */
 {let dragged=false;const hd=e=>{if(!mob())return;sdStart(e.clientY);dragged=false;e.currentTarget.setPointerCapture(e.pointerId)},mv=e=>sdMove(e.clientY),up=()=>{dragged=sdEnd();return dragged},g=$('#grip'),t=$('#tabs');
  g.onpointerdown=hd;g.onpointermove=mv;g.onpointercancel=sdEnd;g.onpointerup=()=>{if(sd&&!sdEnd())setSheet(shs==='h'?'f':'h')};
  t.addEventListener('pointerdown',e=>{if(!mob())return;sdStart(e.clientY);dragged=false});t.addEventListener('pointermove',e=>{if(!sd)return;sdMove(e.clientY);if(sd.on&&!t.hasPointerCapture(e.pointerId))t.setPointerCapture(e.pointerId)});t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up);
  t.addEventListener('click',e=>{if(dragged){dragged=false;e.stopImmediatePropagation();return}if(mob()&&shs==='p')setSheet('h')},true)}
-/* list content: pulling up opens the sheet first, pulling down at the top lowers it. At full height the first pull at the top only bounces; the next one brings the sheet down to half, and from half a pull hides it */
-{let pl=null,ls=0;el.addEventListener('scroll',()=>{ls=performance.now();if(el.scrollTop>0)LARM=false},{passive:true});el.addEventListener('touchstart',e=>{pl=mob()&&e.touches.length===1&&!/^(TEXTAREA|SELECT)$/.test(e.target.tagName)&&!(e.target.closest&&e.target.closest('[data-dh]'))?{y:e.touches[0].clientY,top:el.scrollTop<=0&&performance.now()-ls>150}:null},{passive:true});
- el.addEventListener('touchmove',e=>{if(!pl)return;const y=e.touches[0].clientY;if(sd&&pl.dr){sdMove(y);if(e.cancelable)e.preventDefault();return}const d=y-pl.y;if(Math.abs(d)<3)return;const full=shs==='f'||shPx>=snaps().f-8;if(full&&d>0&&pl.top&&!LARM){pl.bn=true;return}if(e.cancelable&&((d>0&&pl.top)||(d<0&&!full))){pl.dr=true;SDH=full;sdStart(pl.y);sdMove(y);e.preventDefault()}else pl=null},{passive:false});
- const end=()=>{const dr=pl&&pl.dr,bn=pl&&pl.bn&&!dr;pl=null;if(dr)sdEnd();if(bn)LARM=true};el.addEventListener('touchend',end);el.addEventListener('touchcancel',end)}
+/* list content: pulling up opens the sheet first, pulling down at the top closes it */
+{let pl=null,ls=0;el.addEventListener('scroll',()=>{ls=performance.now()},{passive:true});el.addEventListener('touchstart',e=>{pl=mob()&&e.touches.length===1&&!/^(TEXTAREA|SELECT)$/.test(e.target.tagName)&&!(e.target.closest&&e.target.closest('[data-dh]'))?{y:e.touches[0].clientY,top:el.scrollTop<=0&&performance.now()-ls>150}:null},{passive:true});
+ el.addEventListener('touchmove',e=>{if(!pl)return;const y=e.touches[0].clientY;if(sd){sdMove(y);if(e.cancelable)e.preventDefault();return}const d=y-pl.y;if(Math.abs(d)<3)return;if(e.cancelable&&((d>0&&pl.top)||(d<0&&shs!=='f'))){sdStart(pl.y);sdMove(y);e.preventDefault()}else pl=null},{passive:false});
+ const end=()=>{pl=null;sdEnd()};el.addEventListener('touchend',end);el.addEventListener('touchcancel',end)}
 /* the day order editor: a row follows the finger, the others make room, the new order is kept on release */
 el.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('[data-dh]');if(!h)return;e.preventDefault();e.stopPropagation();const row=h.closest('.dor'),box=row.parentElement,rows=[...box.querySelectorAll('.dor')],i0=rows.indexOf(row),step=row.offsetHeight+6,y0=e.clientY;let to=i0;
  try{h.setPointerCapture(e.pointerId)}catch(_){}row.classList.add('drag');
@@ -2293,18 +2188,4 @@ async function shareIn(){try{history.replaceState(null,'',location.pathname)}cat
 if(!VLA.length&&!WL.length&&!S.set.demoSeen)obStart();
 if(IOSAPP){const settle=()=>{const a=vpGap,b=H;size();if(vpGap!==a||H!==b)layoutSheet()};[150,500,1500,4000].forEach(t=>setTimeout(settle,t));addEventListener('load',settle);addEventListener('pageshow',settle);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(settle,150)});if(window.visualViewport)visualViewport.addEventListener('resize',settle)}
 {const gw=()=>rootEl.style.setProperty('--gw',(el.offsetWidth-el.clientWidth)+'px');gw();addEventListener('resize',gw)}
-/* liquid glass: the light follows the pointer across a control; iOS only shows :active once a touch listener exists */
-{const sel='#brand,.zg,#yin,#ysel,body>#tabs',mv=e=>{const t=e.target.closest&&e.target.closest(sel);if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left).toFixed(0)+'px');t.style.setProperty('--my',(e.clientY-r.top).toFixed(0)+'px')};document.addEventListener('pointermove',mv,{passive:true});document.addEventListener('pointerdown',mv,{passive:true});document.addEventListener('touchstart',()=>{},{passive:true})}
-/* liquid glass: in Chromium each floating control gets its own lens, a displacement map that pulls the map inwards at the rim */
-{const u=navigator.userAgent,ok=/Chrome\/|Edg\//.test(u)&&!/Firefox|iP(hone|ad|od)/.test(u)&&window.CSS&&CSS.supports('backdrop-filter','url(#a) blur(1px)')&&!matchMedia('(prefers-reduced-transparency:reduce)').matches&&!matchMedia('(forced-colors:active)').matches;
- if(ok){const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.setAttribute('aria-hidden','true');svg.style.cssText='position:absolute;width:0;height:0;overflow:hidden';document.body.appendChild(svg);
-  const lensMap=(w,h,r)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),d=im.data,b=Math.max(4,Math.min(20,h*.42,w*.42)),hw=w/2,hh=h/2;
-   const sd=(px,py)=>{const qx=Math.abs(px-hw)-(hw-r),qy=Math.abs(py-hh)-(hh-r);return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-r};
-   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const px=i+.5,py=j+.5,k=(j*w+i)*4,e=-sd(px,py);let dx=0,dy=0;if(e>0&&e<b){let nx=sd(px+1,py)-sd(px-1,py),ny=sd(px,py+1)-sd(px,py-1);const l=Math.hypot(nx,ny)||1,t=1-e/b,m=t*t;dx=-nx/l*m;dy=-ny/l*m}d[k]=128+dx*127;d[k+1]=128+dy*127;d[k+2]=128;d[k+3]=255}
-   x.putImageData(im,0,0);return c.toDataURL()};
-  let n=0;const fit=e=>{const w=Math.round(e.offsetWidth),h=Math.round(e.offsetHeight);if(!w||!h)return;const key=w+'x'+h;if(e._lk===key)return;e._lk=key;
-   let f=e._lf;if(!f){f=document.createElementNS(NS,'filter');f.id='lgl'+n++;f.setAttribute('color-interpolation-filters','sRGB');f.setAttribute('x','0');f.setAttribute('y','0');f.setAttribute('width','100%');f.setAttribute('height','100%');f.innerHTML='<feImage x="0" y="0" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="64" xChannelSelector="R" yChannelSelector="G"/>';svg.appendChild(f);e._lf=f}
-   const r=Math.min(parseFloat(getComputedStyle(e).borderTopLeftRadius)||0,w/2,h/2),fi=f.firstChild;fi.setAttribute('width',w);fi.setAttribute('height',h);fi.setAttribute('href',lensMap(w,h,r));e.style.setProperty('--lens','url(#'+f.id+')');e.classList.add('lgr')};
-  const ro=new ResizeObserver(es=>es.forEach(x=>fit(x.target)));const els=()=>document.querySelectorAll('#brand,.zg,#yin,#ysel,#tabs');els().forEach(e=>ro.observe(e));
-  rootEl.classList.add('lns')}}
 </script></body></html>
