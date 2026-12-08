@@ -2,6 +2,8 @@
 
 由 `tools/release.js` 从 `fernweh.html` 里的 `CHG` 生成，不要手改。
 
+- **1.5.1**（2026-12-08）按钮和开关的边缘更清楚；面板拉满后底色干净不透色，列表只滚动不会把面板带下来；面板后面是偏黄的地图时自动加深
+  Clearer edges on buttons and switches; a fully raised panel has a clean background and its list only scrolls; the panel deepens over yellow parts of the map
 - **1.5.0**（2026-12-08）控件、面板和弹窗换成新的液态玻璃：更通透，指针和手指经过时会发光，按下时有弹性，Chrome 和 Edge 上控件边缘会折射地图
   Controls, the panel and dialogs use a new liquid glass: clearer, lit where the pointer or finger is, springy when pressed, and in Chrome and Edge the edges of controls bend the map
 - **1.4.0**（2026-12-05）可以把文件拖进窗口导入，去过的地方可以按年份深浅显示，可以从 GPX 和 KML 轨迹添加足迹，安卓上可以从相册分享照片给 Fernweh，想去清单可以按路线排列；计划和到访分开保存，备份不再漏掉计划
