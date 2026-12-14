@@ -7,7 +7,8 @@
    Run from the repository root:   node tools/split-cities.js
    It reads data/cities.js if that file is there (the old single file), otherwise it merges the two
    files back together and splits them again, so it is safe to run after editing either file.
-   After running, raise the ?v= numbers for core.js and rest.js in fernweh.html and sw.js.
+   After running, node tools/release.js raises the ?v= numbers for core.js and rest.js in fernweh.html and sw.js.
+   Do not edit core.js or rest.js by hand: they are large and easy to break. Use a patch file.
 
    A change to the data goes in as a patch file:   node tools/split-cities.js tools/data-patches/NAME.json
      {"add":  [{"row": "id|name|cc|lat|lon|pop|adminIndex", "zh": "中文名"}],    new cities

@@ -1,13 +1,9 @@
 # Fernweh
 
-Before doing anything in this repository, read [HANDOVER.md](HANDOVER.md) (how to work here, pitfalls, current state) and [ROADMAP.md](ROADMAP.md) (what was done and what is planned).
-
-The short version:
-
-- Reply to the user in Chinese.
-- Commit and push only when the user says so. After a change, stop and ask.
-- `fernweh.html` has very long lines: change it with a small Python script that asserts each replacement matches once, then run `node --check` on the script blocks and `python tools/audit.py`.
-- Every UI string is `tr('中文','English')`. No helper text, no middots, plain written copy.
-- Before a release: decide whether it is a patch (fixes, small changes), minor (new features) or major (a large change of the whole) release, say which to the user, then add a line for it at the top of `CHG` in `fernweh.html` and run `node tools/release.js patch|minor|major`. Versions look like 1.0.1. After adding photos: push `E:\00ClaudeWorkspace\Apps\fernweh-photos` first, then this repository.
+- Reply to the user in Chinese. When a request can be read more than one way, do the likeliest reading and say which one you chose.
+- Commit or push only when the user says so (上线, 提交, 推送). After a change, stop and ask.
+- Before you hand over a change, `python tools/check.py` and `node tools/smoke-run.js` must pass. Their messages say what to fix.
+- `fernweh.html` has lines thousands of characters long. Change it with a short Python script that asserts each old text occurs exactly once.
+- Interface copy: plain written wording, not chatty, and no helper text under controls.
+- Release: tell the user whether it is patch, minor or major and why, then run `node tools/release.js <level>`. It stops and says what is missing.
 - The user's email is private. Never put it in a request to an outside service.
-- Update ROADMAP.md after each piece of work.

@@ -35,6 +35,7 @@ WORK = os.path.join(tempfile.gettempdir(), 'fernweh-photos')
 if '--work' in args: i = args.index('--work'); WORK = args[i + 1]; del args[i:i + 2]
 os.makedirs(WORK, exist_ok=True)
 OUT = os.path.join(WORK, 'cn_new.json')
+KEEP = {'2128072'}  # photos the user chose by hand (Shiraoi): never replaced
 rd = lambda p: io.open(ROOT + p, encoding='utf-8', newline='').read()
 def photos():
     s = rd('data/photos.js'); return json.loads(s[s.index('{'):s.rindex('}') + 1])
@@ -204,6 +205,7 @@ def take():
     fwd = {m['from']: m['to'] for m in q.get('normalized', [])}; pages = {p['title']: p for p in q.get('pages', [])}
     free = re.compile(r'^(CC0|CC BY|CC-BY|Public domain|PD|Attribution)', re.I)
     for cid, f in picks.items():
+        if cid in KEEP: print(cid, 'kept: the user chose this photo, leave it'); continue
         pg = pages.get(fwd.get('File:' + f, 'File:' + f)); ii = pg and (pg.get('imageinfo') or [None])[0]
         if not ii: print(cid, 'file not found:', f); continue
         m = ii.get('extmetadata', {}); lic = (m.get('LicenseShortName') or {}).get('value', '')

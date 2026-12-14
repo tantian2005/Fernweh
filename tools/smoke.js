@@ -49,6 +49,14 @@
   await step('replay', async () => { rpStart(); await sleep(500); must(RP, 'no replay'); rpStop(); await sleep(200); must(!RP, 'replay did not stop'); return '' });
   await step('export JSON and CSV', async () => { const d = JSON.parse(toJSON()); must(d.cities.length >= VLA.length, 'cities missing'); must(toCSV().split('\n').length > VLA.length, 'csv short'); return d.cities.length + ' cities' });
   await step('date orders', async () => { const k = S.set.datef; const r = ['ymd', 'dmy', 'mdy'].map(f => { S.set.datef = f; return fmD('2024-04-01') }); S.set.datef = k; must(r.join() === '2024-04-01,01/04/2024,04/01/2024', r.join()); return '' });
+  await step('future dates stay out of stats', async () => {
+    // dates() counts a visit, adates() is every date: stats, routes and replay must use dates(), so a future stay changes nothing
+    const k = Object.keys(S.v)[0], v0 = JSON.parse(JSON.stringify(S.v[k])), page = () => { SEL = null; T = 'stats'; CTY = ''; render(); return el.innerText };
+    const before = page(), y = (+TDY.slice(0, 4) + 3) + '-05-01';
+    S.v[k].x = [...(S.v[k].x || []), y]; S.v[k].e = { ...(S.v[k].e || {}), [y]: y.slice(0, 8) + '20' }; S.v[k].n = S.v[k].n || 'smoke';
+    const after = page(); S.v[k] = v0; touch(); render();
+    must(before === after, 'a future stay changed the stats page'); return ''
+  });
   await step('English has no Chinese', async () => {
     $('#toast').classList.remove('show'); setv('lang', 'en'); await sleep(200); const bad = new Set, cjk = /[㐀-鿿]/;
     const scan = w => { const t = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while (n = t.nextNode()) { const p = n.parentElement; if (!p || !p.offsetParent || (p.closest('#toast') && !$('#toast').classList.contains('show')) || p.closest('#crl,.seg button[data-v=zh],button[data-v=zh],[data-ob=lang]')) continue; const x = n.textContent.trim(); if (x && cjk.test(x)) bad.add(w + ': ' + x.slice(0, 30)) } };
