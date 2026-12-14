@@ -1,0 +1,28 @@
+name: check
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Static checks
+        env:
+          CHECK_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: |
+          if ! git cat-file -e "$CHECK_BASE^{commit}" 2>/dev/null; then export CHECK_BASE=HEAD~1; fi
+          python tools/check.py --all
+      - name: Smoke test
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+          node tools/smoke-run.js

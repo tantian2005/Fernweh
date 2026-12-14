@@ -15,7 +15,8 @@
    - CHG in fernweh.html (the changelog on the About page) must have an entry with an empty version at the top: it gets the
      new version and date, and CHANGELOG.md is written from CHG. The script stops if there is no such entry.
 
-   Order when photos changed: push the photo repository first, wait for its site, then push this one. */
+   When data/photos.js changed it prints the order: photo repository first, then this one.
+   Run python tools/check.py and node tools/smoke-run.js before it; CI runs both on every push. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const root = path.join(__dirname, '..'), F = f => path.join(root, f), check = process.argv.includes('--check');
 const args = process.argv.slice(2), want = args.find(a => /^\d+\.\d+\.\d+$/.test(a)), level = args.find(a => /^(patch|minor|major)$/.test(a));
@@ -31,7 +32,7 @@ for (const f of ['core.js', 'rest.js', 'photos.js']) {
   const old = V[f];
   if (old && old.hash !== hash && old.v === cur) {
     const re = new RegExp(f.replace('.', '\\.') + '\\?v=' + cur + '(?!\\d)', 'g'), to = f + '?v=' + (cur + 1);
-    html = html.replace(re, to); sw = sw.replace(re, to); V[f] = { hash, v: cur + 1 }; log.push(`data/${f}: ?v=${cur} -> ${cur + 1}`);
+    html = html.replace(re, to); sw = sw.replace(re, to); V[f] = { hash, v: cur + 1 }; log.push(`data/${f}: ?v=${cur} -> ${cur + 1}`); if (f === 'photos.js') log.push('photos changed: push the fernweh-photos repository first and wait for its site, then push this one');
   } else { V[f] = { hash, v: cur }; if (!old) log.push(`data/${f}: recorded at ?v=${cur}`) }
 }
 
